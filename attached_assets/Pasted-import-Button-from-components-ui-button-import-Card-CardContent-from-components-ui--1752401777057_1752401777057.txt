@@ -1,0 +1,156 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { useNavigate } from "react-router-dom";
+import { CheckCircle, Clock, Mic, MessageSquare, ToggleLeft, TrendingUp } from "lucide-react";
+
+const LandingV1 = () => {
+  const navigate = useNavigate();
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white">
+      {/* Navigation */}
+      <nav className="p-4 border-b border-slate-700">
+        <div className="max-w-6xl mx-auto flex justify-between items-center">
+          <div className="text-xl font-bold text-orange-500">Kickass Wake-Up Calls</div>
+          <div className="flex gap-4">
+            <Button variant="ghost" onClick={() => navigate('/')} className="text-slate-300 hover:text-white">
+              Home
+            </Button>
+            <Button variant="ghost" onClick={() => navigate('/v2')} className="text-slate-300 hover:text-white">
+              View V2
+            </Button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="px-4 py-16 md:py-24">
+        <div className="max-w-4xl mx-auto text-center space-y-8">
+          <Badge variant="secondary" className="bg-orange-600/20 text-orange-400 border-orange-600/30">
+            Version 1: Direct & Motivational
+          </Badge>
+          
+          <h1 className="text-4xl md:text-7xl font-bold leading-tight">
+            Kickstart Your Mornings 
+            <span className="block text-transparent bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text">
+              with Purpose
+            </span>
+          </h1>
+          
+          <p className="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto">
+            Wake up with a call that actually gets you out of bed.
+          </p>
+          
+          <div className="space-y-6 text-lg text-slate-400 max-w-2xl mx-auto">
+            <p>You've tried alarms. You've tried sleeping early. You've even tried magnesium. But you still hit snooze and roll over.</p>
+            <p className="text-white font-semibold">Here's the truth: it's not about sleep. It's about motivation and accountability.</p>
+          </div>
+
+          <Button size="lg" className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white px-8 py-6 text-xl font-bold rounded-lg shadow-2xl transform hover:scale-105 transition-all duration-200">
+            Get My First Call →
+          </Button>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="px-4 py-16 bg-slate-800/50">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4">
+              🔥 What You Get:
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Card className="bg-slate-800 border-slate-700 hover:border-orange-500 transition-all duration-300 hover:scale-105">
+              <CardContent className="p-6 space-y-4">
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="text-orange-500 h-6 w-6" />
+                  <Clock className="text-orange-500 h-6 w-6" />
+                </div>
+                <h3 className="text-xl font-bold text-white">Schedule personalized wake-up calls</h3>
+                <p className="text-slate-400">Plan your mornings the night before or for the whole week</p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-800 border-slate-700 hover:border-orange-500 transition-all duration-300 hover:scale-105">
+              <CardContent className="p-6 space-y-4">
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="text-orange-500 h-6 w-6" />
+                  <Mic className="text-orange-500 h-6 w-6" />
+                </div>
+                <h3 className="text-xl font-bold text-white">Choose from powerful AI voices</h3>
+                <p className="text-slate-400">Including celebrity-like voices like Jocko Willink</p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-800 border-slate-700 hover:border-orange-500 transition-all duration-300 hover:scale-105">
+              <CardContent className="p-6 space-y-4">
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="text-orange-500 h-6 w-6" />
+                  <MessageSquare className="text-orange-500 h-6 w-6" />
+                </div>
+                <h3 className="text-xl font-bold text-white">Custom daily messages</h3>
+                <p className="text-slate-400">Based on your goals and motivational needs</p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-800 border-slate-700 hover:border-orange-500 transition-all duration-300 hover:scale-105">
+              <CardContent className="p-6 space-y-4">
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="text-orange-500 h-6 w-6" />
+                  <ToggleLeft className="text-orange-500 h-6 w-6" />
+                </div>
+                <h3 className="text-xl font-bold text-white">Turn it on/off anytime</h3>
+                <p className="text-slate-400">Complete control with one tap</p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-800 border-slate-700 hover:border-orange-500 transition-all duration-300 hover:scale-105">
+              <CardContent className="p-6 space-y-4">
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="text-orange-500 h-6 w-6" />
+                  <TrendingUp className="text-orange-500 h-6 w-6" />
+                </div>
+                <h3 className="text-xl font-bold text-white">Track your wake-up streaks</h3>
+                <p className="text-slate-400">Monitor progress and build lasting habits</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="px-4 py-16">
+        <div className="max-w-4xl mx-auto text-center space-y-8">
+          <h2 className="text-3xl md:text-5xl font-bold">
+            Imagine waking up <span className="text-orange-500">energized</span>—ready to run, write, work, or simply be <span className="text-orange-500">better</span>.
+          </h2>
+          
+          <p className="text-xl text-slate-300">
+            That's what this call is for.
+          </p>
+
+          <div className="space-y-4">
+            <p className="text-lg text-slate-400">
+              👇 Ready to start tomorrow differently?
+            </p>
+            <Button size="lg" className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white px-12 py-6 text-xl font-bold rounded-lg shadow-2xl transform hover:scale-105 transition-all duration-200">
+              Get My First Call →
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="px-4 py-8 border-t border-slate-700">
+        <div className="max-w-6xl mx-auto text-center text-slate-500">
+          <p>Kickass Wake-Up Calls - Your AI Accountability Partner</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default LandingV1;

@@ -1,0 +1,181 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { useNavigate } from "react-router-dom";
+import { Heart, Clock, Mic, MessageSquare, Moon, Calendar } from "lucide-react";
+
+const LandingV2 = () => {
+  const navigate = useNavigate();
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
+      {/* Navigation */}
+      <nav className="p-4 bg-white/80 backdrop-blur-sm border-b border-blue-100">
+        <div className="max-w-6xl mx-auto flex justify-between items-center">
+          <div className="text-xl font-semibold text-blue-600">Kickass Wake-Up Calls</div>
+          <div className="flex gap-4">
+            <Button variant="ghost" onClick={() => navigate('/')} className="text-slate-600 hover:text-blue-600">
+              Home
+            </Button>
+            <Button variant="ghost" onClick={() => navigate('/v1')} className="text-slate-600 hover:text-blue-600">
+              View V1
+            </Button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="px-4 py-16 md:py-24">
+        <div className="max-w-4xl mx-auto text-center space-y-8">
+          <Badge variant="secondary" className="bg-blue-100 text-blue-600 border-blue-200">
+            Version 2: Friendly & Relatable
+          </Badge>
+          
+          <h1 className="text-4xl md:text-6xl font-bold leading-tight text-slate-800">
+            Alarms Don't Work.
+            <span className="block text-transparent bg-gradient-to-r from-blue-500 to-green-500 bg-clip-text">
+              This Does.
+            </span>
+          </h1>
+          
+          <p className="text-xl md:text-2xl text-slate-600 max-w-3xl mx-auto">
+            A wake-up call service designed for people who just can't get out of bed.
+          </p>
+          
+          <div className="space-y-6 text-lg text-slate-600 max-w-2xl mx-auto bg-white/60 p-8 rounded-2xl shadow-sm">
+            <p>We get it. You sleep 7–8 hours. You eat right. You even go to bed early. But when the alarm rings… it's just not enough.</p>
+            <p className="font-semibold text-slate-800">Until someone calls. Suddenly you're up, alert, and moving.</p>
+            <p>Kickass Wake-Up Calls recreates that moment—an actual call, tailored to you, with a voice you choose and a message that hits the right note every time.</p>
+          </div>
+
+          <Button size="lg" className="bg-gradient-to-r from-blue-500 to-green-500 hover:from-blue-600 hover:to-green-600 text-white px-8 py-6 text-xl font-semibold rounded-full shadow-lg transform hover:scale-105 transition-all duration-200">
+            Try It Now – Free Wake-Up Call
+          </Button>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="px-4 py-16 bg-white/50">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-800">
+              ✨ How It Helps:
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Card className="bg-white border-blue-100 hover:border-blue-300 transition-all duration-300 hover:scale-105 shadow-sm hover:shadow-md">
+              <CardContent className="p-6 space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="bg-blue-100 p-2 rounded-full">
+                    <Clock className="text-blue-600 h-6 w-6" />
+                  </div>
+                  <span className="text-2xl">🕒</span>
+                </div>
+                <h3 className="text-xl font-semibold text-slate-800">Set your wake-up times</h3>
+                <p className="text-slate-600">For any day of the week that works for you</p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-blue-100 hover:border-blue-300 transition-all duration-300 hover:scale-105 shadow-sm hover:shadow-md">
+              <CardContent className="p-6 space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="bg-green-100 p-2 rounded-full">
+                    <Mic className="text-green-600 h-6 w-6" />
+                  </div>
+                  <span className="text-2xl">🎙</span>
+                </div>
+                <h3 className="text-xl font-semibold text-slate-800">Pick voices that motivate</h3>
+                <p className="text-slate-600">From calm to commanding (yes, we have "Jocko")</p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-blue-100 hover:border-blue-300 transition-all duration-300 hover:scale-105 shadow-sm hover:shadow-md">
+              <CardContent className="p-6 space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="bg-purple-100 p-2 rounded-full">
+                    <MessageSquare className="text-purple-600 h-6 w-6" />
+                  </div>
+                  <span className="text-2xl">💬</span>
+                </div>
+                <h3 className="text-xl font-semibold text-slate-800">Tell us your story</h3>
+                <p className="text-slate-600">Get daily messages that match your goals</p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-blue-100 hover:border-blue-300 transition-all duration-300 hover:scale-105 shadow-sm hover:shadow-md">
+              <CardContent className="p-6 space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="bg-orange-100 p-2 rounded-full">
+                    <Moon className="text-orange-600 h-6 w-6" />
+                  </div>
+                  <span className="text-2xl">🛌</span>
+                </div>
+                <h3 className="text-xl font-semibold text-slate-800">Turn it off anytime</h3>
+                <p className="text-slate-600">If plans change, no worries</p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-blue-100 hover:border-blue-300 transition-all duration-300 hover:scale-105 shadow-sm hover:shadow-md">
+              <CardContent className="p-6 space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="bg-pink-100 p-2 rounded-full">
+                    <Calendar className="text-pink-600 h-6 w-6" />
+                  </div>
+                  <span className="text-2xl">📈</span>
+                </div>
+                <h3 className="text-xl font-semibold text-slate-800">View your call history</h3>
+                <p className="text-slate-600">And celebrate the wins</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Empathy Section */}
+      <section className="px-4 py-16 bg-gradient-to-r from-blue-100 to-green-100">
+        <div className="max-w-4xl mx-auto text-center space-y-8">
+          <div className="space-y-6">
+            <h2 className="text-3xl md:text-5xl font-bold text-slate-800">
+              This isn't just about waking up.
+            </h2>
+            <p className="text-xl text-slate-700">
+              It's about starting your day with intention.
+            </p>
+            <p className="text-lg text-slate-600 font-medium">
+              Because when your morning works, everything else does too.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="px-4 py-16">
+        <div className="max-w-4xl mx-auto text-center space-y-8">
+          <div className="space-y-4">
+            <div className="text-4xl mb-4">💡</div>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-800">
+              Start with your first call.
+            </h2>
+            <p className="text-xl text-slate-600">
+              It might just change your life.
+            </p>
+          </div>
+
+          <Button size="lg" className="bg-gradient-to-r from-blue-500 to-green-500 hover:from-blue-600 hover:to-green-600 text-white px-12 py-6 text-xl font-semibold rounded-full shadow-lg transform hover:scale-105 transition-all duration-200">
+            Try It Now – Free Wake-Up Call
+          </Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="px-4 py-8 border-t border-blue-100 bg-white/50">
+        <div className="max-w-6xl mx-auto text-center text-slate-500">
+          <p>Kickass Wake-Up Calls - Your gentle yet effective morning companion</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default LandingV2;
