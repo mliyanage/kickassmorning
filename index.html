@@ -1,16 +1,468 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>replit</title>
-  <link href="style.css" rel="stylesheet" type="text/css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gentle Wake-Up Calls That Actually Work - Kickass Morning</title>
+    <meta name="description"
+        content="Alarms don't work. This does. A friendly wake-up call service for people who can't get out of bed. Personalized messages, custom voices, and real accountability.">
+    <meta name="keywords"
+        content="gentle wake up calls, morning routine, alarm alternative, sleep problems, wake up service, personalized calls">
+    <meta name="author" content="Kickass Morning">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Gentle Wake-Up Calls That Actually Work - Kickass Morning">
+    <meta property="og:description"
+        content="A wake-up call service designed for people who just can't get out of bed. Friendly, personalized, and effective.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kickassmorning.com/gentle-morning-companion">
+    <meta property="og:image" content="https://kickassmorning.com/images/og-gentle-wake-up.jpg">
+    <meta property="og:site_name" content="Kickass Morning">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gentle Wake-Up Calls That Actually Work">
+    <meta name="twitter:description"
+        content="A wake-up call service designed for people who just can't get out of bed. Friendly, personalized, and effective.">
+    <meta name="twitter:image" content="https://kickassmorning.com/images/twitter-gentle-wake-up.jpg">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://kickassmorning.com/gentle-morning-companion">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Gentle Wake-Up Call Service",
+      "description": "Personalized wake-up call service that helps people start their day with intention",
+      "provider": {
+        "@type": "Organization",
+        "name": "Kickass Morning"
+      },
+      "serviceType": "Wake-up Call Service",
+      "areaServed": "Worldwide"
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background: linear-gradient(135deg, #dbeafe, #ffffff, #dcfce7);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 1rem 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #dbeafe;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2563eb;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0 6rem;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #2563eb;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            border: 1px solid #bfdbfe;
+            font-size: 0.875rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: bold;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            color: #1e293b;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #475569;
+            margin-bottom: 2rem;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-description {
+            max-width: 32rem;
+            margin: 0 auto 3rem;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-description p {
+            font-size: 1.125rem;
+            color: #475569;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-description .highlight {
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .cta-button {
+            background: linear-gradient(to right, #3b82f6, #10b981);
+            color: white;
+            padding: 1.5rem 2rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(to right, #2563eb, #059669);
+            transform: scale(1.05);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: bold;
+            margin-bottom: 3rem;
+            color: #1e293b;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #dbeafe;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card:hover {
+            border-color: #3b82f6;
+            transform: scale(1.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-icon-wrapper {
+            background: #dbeafe;
+            padding: 0.5rem;
+            border-radius: 9999px;
+        }
+
+        .feature-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: #2563eb;
+        }
+
+        .feature-emoji {
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: #475569;
+        }
+
+        /* Empathy Section */
+        .empathy {
+            padding: 4rem 0;
+            background: linear-gradient(to right, #dbeafe, #dcfce7);
+            text-align: center;
+        }
+
+        .empathy h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+
+        .empathy p {
+            font-size: 1.25rem;
+            color: #374151;
+            margin-bottom: 1.5rem;
+        }
+
+        .empathy .highlight {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .cta-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 0;
+            border-top: 1px solid #dbeafe;
+            background: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            color: #6b7280;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 2rem 0 3rem;
+            }
+
+            .features {
+                padding: 2rem 0;
+            }
+
+            .empathy {
+                padding: 2rem 0;
+            }
+
+            .cta-section {
+                padding: 2rem 0;
+            }
+        }
+    </style>
 </head>
 
 <body>
-  Hello world
-  <script src="script.js"></script>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">Kickass Wake-Up Calls</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>
+                Alarms Don't Work.
+                <span class="gradient-text">This Does.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                A wake-up call service designed for people who just can't get out of bed.
+            </p>
+
+            <div class="hero-description">
+                <p>We get it. You sleep 7–8 hours. You eat right. You even go to bed early. But when the alarm rings…
+                    it's just not enough.</p>
+                <p class="highlight">Until someone calls. Suddenly you're up, alert, and moving.</p>
+                <p>Kickass Wake-Up Calls recreates that moment—an actual call, tailored to you, with a voice you choose
+                    and a message that hits the right note every time.</p>
+            </div>
+
+            <a href="https://app.kickassmorning.com/signup" class="cta-button">Try It Now – Free Wake-Up Call</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>✨ How It Helps:</h2>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon-wrapper">
+                            <svg class="feature-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <span class="feature-emoji">🕒</span>
+                    </div>
+                    <h3>Set your wake-up times</h3>
+                    <p>For any day of the week that works for you</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon-wrapper">
+                            <svg class="feature-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4z" />
+                                <path
+                                    d="M5.5 9.643a.75.75 0 00-1.5 0V10c0 3.06 2.29 5.585 5.25 5.954V17.5h-1.5a.75.75 0 000 1.5h4.5a.75.75 0 000-1.5h-1.5v-1.546A6.001 6.001 0 0016 10v-.357a.75.75 0 00-1.5 0V10a4.5 4.5 0 01-9 0v-.357z" />
+                            </svg>
+                        </div>
+                        <span class="feature-emoji">🎙</span>
+                    </div>
+                    <h3>Pick voices that motivate</h3>
+                    <p>From calm to commanding (yes, we have "Jocko")</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon-wrapper">
+                            <svg class="feature-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <span class="feature-emoji">💬</span>
+                    </div>
+                    <h3>Tell us your story</h3>
+                    <p>Get daily messages that match your goals</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon-wrapper">
+                            <svg class="feature-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M5.5 13a3.5 3.5 0 01-.369-6.98 4 4 0 117.753-1.977A4.5 4.5 0 1113.5 13H11V9.413l1.293 1.293a1 1 0 001.414-1.414l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13H5.5z" />
+                                <path d="M9 13h2v5a1 1 0 11-2 0v-5z" />
+                            </svg>
+                        </div>
+                        <span class="feature-emoji">🛌</span>
+                    </div>
+                    <h3>Turn it off anytime</h3>
+                    <p>If plans change, no worries</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon-wrapper">
+                            <svg class="feature-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <span class="feature-emoji">📈</span>
+                    </div>
+                    <h3>View your call history</h3>
+                    <p>And celebrate the wins</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Empathy Section -->
+    <section class="empathy">
+        <div class="container">
+            <h2>This isn't just about waking up.</h2>
+            <p>It's about starting your day with intention.</p>
+            <p class="highlight">Because when your morning works, everything else does too.</p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-emoji">💡</div>
+            <h2>Start with your first call.</h2>
+            <p>It might just change your life.</p>
+
+            <a href="https://app.kickassmorning.com/signup" class="cta-button">Try It Now – Free Wake-Up Call</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Kickass Wake-Up Calls - Your gentle yet effective morning companion</p>
+        </div>
+    </footer>
 </body>
 
 </html>
