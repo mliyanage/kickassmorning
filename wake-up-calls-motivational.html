@@ -53,6 +53,15 @@
     }
     </script>
 
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
     <style>
         * {
             margin: 0;
@@ -338,7 +347,7 @@
                 </p>
             </div>
 
-            <a href="https://app.kickassmorning.com/signup" class="cta-button">Get My First Call →</a>
+            <a href="https://app.kickassmorning.com/signup" class="cta-button" onclick="gtag('event', 'click', {'event_category': 'CTA', 'event_label': 'Motivational Page Hero CTA - Get My First Call'});">Get My First Call →</a>
         </div>
     </section>
 
@@ -436,7 +445,7 @@
                 <p class="cta-description">
                     👇 Ready to start tomorrow differently?
                 </p>
-                <a href="https://app.kickassmorning.com/signup" class="cta-button">Get My First Call →</a>
+                <a href="https://app.kickassmorning.com/signup" class="cta-button" onclick="gtag('event', 'click', {'event_category': 'CTA', 'event_label': 'Motivational Page Footer CTA - Get My First Call'});">Get My First Call →</a>
             </div>
         </div>
     </section>

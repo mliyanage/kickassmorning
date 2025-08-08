@@ -48,6 +48,15 @@
     }
     </script>
 
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
     <style>
         * {
             margin: 0;
@@ -352,7 +361,7 @@
                     and a message that hits the right note every time.</p>
             </div>
 
-            <a href="https://app.kickassmorning.com/signup" class="cta-button">Try It Now – Free Wake-Up Call</a>
+            <a href="https://app.kickassmorning.com/signup" class="cta-button" onclick="gtag('event', 'click', {'event_category': 'CTA', 'event_label': 'Gentle Page Hero CTA - Try It Now'});">Try It Now – Free Wake-Up Call</a>
         </div>
     </section>
 
@@ -367,7 +376,7 @@
                         <div class="feature-icon-wrapper">
                             <svg class="feature-icon" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd"
-                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.414L11 9.586V6z"
                                     clip-rule="evenodd" />
                             </svg>
                         </div>
@@ -456,7 +465,7 @@
             <h2>Start with your first call.</h2>
             <p>It might just change your life.</p>
 
-            <a href="https://app.kickassmorning.com/signup" class="cta-button">Try It Now – Free Wake-Up Call</a>
+            <a href="https://app.kickassmorning.com/signup" class="cta-button" onclick="gtag('event', 'click', {'event_category': 'CTA', 'event_label': 'Gentle Page Footer CTA - Try It Now'});">Try It Now – Free Wake-Up Call</a>
         </div>
     </section>
 

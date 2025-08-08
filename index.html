@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -47,6 +46,15 @@
       "serviceType": "Wake-up Call Service",
       "areaServed": "Worldwide"
     }
+    </script>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
     </script>
 
     <style>
@@ -371,7 +379,7 @@
                     and a message that hits the right note every time.</p>
             </div>
 
-            <a href="https://app.kickassmorning.com/signup" class="cta-button">Try It Now – Free Wake-Up Call</a>
+            <a href="https://app.kickassmorning.com/signup" class="cta-button" onclick="gtag('event', 'click', {'event_category': 'CTA', 'event_label': 'Hero CTA - Try It Now'});">Try It Now – Free Wake-Up Call</a>
         </div>
     </section>
 
@@ -450,7 +458,7 @@
             <h2>Start with your first call.</h2>
             <p>It might just change your life.</p>
 
-            <a href="https://app.kickassmorning.com/signup" class="cta-button">Try It Now – Free Wake-Up Call</a>
+            <a href="https://app.kickassmorning.com/signup" class="cta-button" onclick="gtag('event', 'click', {'event_category': 'CTA', 'event_label': 'Footer CTA - Try It Now'});">Try It Now – Free Wake-Up Call</a>
         </div>
     </section>
 
