@@ -296,6 +296,166 @@
             color: #1e293b;
         }
 
+        /* Pricing Section */
+        .pricing {
+            padding: 4rem 0;
+            background: rgba(255, 255, 255, 0.8);
+            text-align: center;
+        }
+
+        .pricing h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-subtitle {
+            font-size: 1.25rem;
+            color: #475569;
+            margin-bottom: 3rem;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-card.featured {
+            border-color: #3b82f6;
+            border-width: 3px;
+            transform: scale(1.05);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(to right, #3b82f6, #10b981);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #64748b;
+            font-weight: normal;
+        }
+
+        .bundle-options {
+            margin-bottom: 1.5rem;
+        }
+
+        .bundle-option {
+            margin-bottom: 0.75rem;
+        }
+
+        .bundle-price {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .per-call {
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            color: #475569;
+            font-size: 1rem;
+        }
+
+        .value-prop {
+            background: #dbeafe;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-style: italic;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .pricing-cta {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .pricing-cta.primary {
+            background: linear-gradient(to right, #3b82f6, #10b981);
+            color: white;
+        }
+
+        .pricing-cta.primary:hover {
+            background: linear-gradient(to right, #2563eb, #059669);
+            transform: scale(1.02);
+        }
+
+        .pricing-cta.secondary {
+            background: white;
+            color: #3b82f6;
+            border: 2px solid #3b82f6;
+        }
+
+        .pricing-cta.secondary:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
         /* CTA Section */
         .cta-section {
             padding: 4rem 0;
@@ -451,6 +611,49 @@
             <h2>This isn't just about waking up.</h2>
             <p>It's about starting your day with intention.</p>
             <p class="highlight">Because when your morning works, everything else does too.</p>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+        <div class="container">
+            <h2>Wake up on time. Own your mornings.</h2>
+            <p class="pricing-subtitle">For less than a cup of coffee, buy back your most productive hours.</p>
+
+            <div class="pricing-grid">
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <h3>Pay-as-You-Go</h3>
+                    <div class="price">$0.70 <span>per call</span></div>
+                    <ul class="features-list">
+                        <li>One AI wake-up call, when you need it</li>
+                        <li>Personalized voice & motivational tone</li>
+                        <li>No subscription. Just pay when you use</li>
+                    </ul>
+                    <div class="value-prop">"$0.70 for 2 extra hours of productivity — cheaper than coffee, more powerful than caffeine."</div>
+                    <a href="https://app.kickassmorning.com/signup" class="pricing-cta primary"
+                        onclick="gtag('event', 'click', {'event_category': 'Pricing', 'event_label': 'Pay-as-You-Go CTA'});">Start with a $0.70 call</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Call Bundles</h3>
+                    <div class="bundle-options">
+                        <div class="bundle-option">
+                            <div class="bundle-price">20 Calls for $9.99 → <span class="per-call">$0.50 per call</span></div>
+                        </div>
+                        <div class="bundle-option">
+                            <div class="bundle-price">50 Calls for $19.99 → <span class="per-call">$0.40 per call</span></div>
+                        </div>
+                    </div>
+                    <ul class="features-list">
+                        <li>✔️ Great for building habits</li>
+                        <li>✔️ Flexible — use whenever you like</li>
+                        <li>✔️ Never lose a morning again</li>
+                    </ul>
+                    <a href="https://app.kickassmorning.com/signup" class="pricing-cta secondary"
+                        onclick="gtag('event', 'click', {'event_category': 'Pricing', 'event_label': 'Bundle CTA'});">Buy a bundle</a>
+                </div>
+            </div>
         </div>
     </section>
 
